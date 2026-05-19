@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 19 – Computing in the Workplace | BTEC ICT Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#06060f;--surface:#0e0e1a;--surface2:#161625;--accent:#ffb347;--accent2:#6c63ff;--text:#eeeef5;--muted:#6b6b90;--border:rgba(255,179,71,0.2);}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;line-height:1.7;overflow-x:hidden;min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(255,179,71,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,179,71,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;animation:gridMove 25s linear infinite;}
+@keyframes gridMove{to{background-position:60px 60px;}}
+body::after{content:'';position:fixed;width:600px;height:600px;background:radial-gradient(circle,rgba(255,179,71,0.1) 0%,transparent 70%);top:-100px;right:-100px;border-radius:50%;pointer-events:none;z-index:0;animation:blob 8s ease-in-out infinite alternate;}
+@keyframes blob{from{transform:scale(1);opacity:.7;}to{transform:scale(1.2) translateY(30px);opacity:1;}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;background:rgba(6,6,15,0.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.nav-brand{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--text);text-decoration:none;}
+.nav-brand span{color:var(--accent);}
+.nav-links{list-style:none;display:flex;gap:.1rem;flex-wrap:wrap;align-items:center;}
+.nav-links a{display:block;padding:.32rem .75rem;border-radius:7px;color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:500;transition:color .2s,background .2s;}
+.nav-links a:hover{color:var(--text);background:rgba(255,179,71,0.12);}
+.nav-links a.active{color:var(--accent);background:rgba(255,179,71,0.12);}
+
+/* HERO */
+.hero{position:relative;z-index:1;padding:8rem 2rem 4rem;max-width:950px;margin:0 auto;}
+.breadcrumb{font-size:.8rem;color:var(--muted);margin-bottom:1.5rem;}
+.breadcrumb a{color:var(--muted);text-decoration:none;}
+.breadcrumb a:hover{color:var(--accent);}
+.unit-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem 1rem;border-radius:99px;border:1px solid var(--border);background:rgba(255,179,71,0.09);color:var(--accent);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.3rem;animation:fadeUp .55s ease both;}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;letter-spacing:-.03em;animation:fadeUp .65s .1s ease both;}
+.hero h1 .acc{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{margin-top:1rem;color:var(--muted);max-width:580px;animation:fadeUp .65s .2s ease both;}
+.skill-tags{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem;animation:fadeUp .65s .3s ease both;}
+.skill-tag{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:.25rem .75rem;font-size:.78rem;font-weight:500;color:var(--text);}
+
+/* SECTIONS */
+.sec{position:relative;z-index:1;padding:3.5rem 2rem;max-width:950px;margin:0 auto;}
+.sec-label{color:var(--accent);font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;}
+.sec-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.5rem,3.5vw,2.1rem);letter-spacing:-.02em;margin-bottom:.6rem;}
+.sec-sub{color:var(--muted);font-size:.93rem;margin-bottom:2rem;max-width:600px;}
+
+/* LEARNING AIMS */
+.aims-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.2rem;margin-bottom:2rem;}
+.aim-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.6rem;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;}
+.aim-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.aim-card:hover{transform:translateY(-4px);box-shadow:0 15px 40px rgba(255,179,71,0.15);border-color:rgba(255,179,71,0.4);}
+.aim-card:hover::after{transform:scaleX(1);}
+.aim-num{font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;color:var(--accent);opacity:.25;line-height:1;margin-bottom:.5rem;}
+.aim-card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.5rem;}
+.aim-card p{font-size:.86rem;color:var(--muted);line-height:1.65;}
+
+/* SCREENSHOT CARD */
+.screenshot-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:1.5rem;}
+.screenshot-card img{width:100%;display:block;}
+.screenshot-cap{padding:1rem 1.4rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);}
+
+/* TOPIC GRID */
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:1.2rem;}
+.tcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.6rem;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden;}
+.tcard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.tcard:hover{transform:translateY(-4px);box-shadow:0 15px 40px rgba(255,179,71,0.15);border-color:rgba(255,179,71,0.35);}
+.tcard:hover::after{transform:scaleX(1);}
+.ticon{font-size:1.8rem;display:block;margin-bottom:.7rem;}
+.tcard h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.45rem;}
+.tcard p{font-size:.855rem;color:var(--muted);line-height:1.6;}
+
+/* D5 TASK STYLES */
+.task-header{background:linear-gradient(135deg,rgba(255,179,71,0.12),rgba(108,99,255,0.08));border:1px solid var(--border);border-radius:16px;padding:2rem;margin-bottom:2rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;}
+.task-badge{background:var(--accent);color:#000;font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;padding:.5rem 1.2rem;border-radius:8px;white-space:nowrap;}
+.task-header-text h2{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;margin-bottom:.3rem;}
+.task-header-text p{color:var(--muted);font-size:.9rem;}
+
+.task-intro{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 14px 14px 0;padding:1.6rem;margin-bottom:2rem;}
+.task-intro p{color:var(--muted);font-size:.93rem;}
+
+.tech-section{margin-bottom:2.5rem;}
+.tech-title{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem;}
+.tech-icon{font-size:1.5rem;}
+.tech-title h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;}
+.tech-tag{background:rgba(255,179,71,0.12);border:1px solid rgba(255,179,71,0.3);color:var(--accent);border-radius:6px;padding:.2rem .65rem;font-size:.75rem;font-weight:600;}
+
+.qa-list{display:flex;flex-direction:column;gap:.9rem;}
+.qa-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.qa-q{background:var(--surface2);padding:.7rem 1.2rem;font-size:.82rem;font-weight:600;color:var(--accent);letter-spacing:.03em;text-transform:uppercase;}
+.qa-a{padding:.9rem 1.2rem;font-size:.9rem;color:var(--muted);line-height:1.65;}
+
+.verdict{display:inline-flex;align-items:center;gap:.5rem;background:rgba(67,232,200,0.08);border:1px solid rgba(67,232,200,0.25);border-radius:8px;padding:.5rem 1rem;font-size:.85rem;font-weight:500;color:#43e8c8;margin-top:.5rem;}
+
+.rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;margin-bottom:2rem;}
+.rec-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.6rem;}
+.rec-card .prob{font-size:.75rem;font-weight:600;color:var(--accent2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.5rem;}
+.rec-card h4{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.5rem;}
+.rec-card p{font-size:.86rem;color:var(--muted);line-height:1.6;}
+.rec-why{background:rgba(108,99,255,0.07);border-radius:8px;padding:.7rem .9rem;margin-top:.8rem;font-size:.83rem;color:var(--muted);}
+.rec-why strong{color:var(--text);}
+
+.conclusion-box{background:linear-gradient(135deg,rgba(255,179,71,0.08),rgba(108,99,255,0.06));border:1px solid var(--border);border-radius:16px;padding:2rem;}
+.conclusion-box h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;margin-bottom:.8rem;color:var(--accent);}
+.conclusion-box p{color:var(--muted);font-size:.93rem;line-height:1.7;}
+
+/* PAGE NAV */
+.page-nav{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:2rem 2rem 4rem;max-width:950px;margin:0 auto;gap:1rem;flex-wrap:wrap;}
+.nav-btn{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.8rem 1.4rem;color:var(--text);text-decoration:none;font-size:.88rem;font-weight:500;transition:all .25s;flex:1;min-width:180px;}
+.nav-btn:hover{background:rgba(255,179,71,0.1);border-color:var(--accent);color:var(--accent);}
+
+footer{position:relative;z-index:1;text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--muted);font-size:.83rem;}
+footer b{color:var(--accent);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:680px){nav{padding:0 1rem;}.nav-links a{padding:.28rem .45rem;font-size:.72rem;}.task-header{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">Portfolio<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="Digital portfolio.html">Home</a></li>
+    <li><a href="unit1.html">Unit 1</a></li>
+    <li><a href="unit2.html">Unit 2</a></li>
+    <li><a href="unit3.html">Unit 3</a></li>
+    <li><a href="unit4.html">Unit 4</a></li>
+    <li><a href="unit10.html">Unit 10</a></li>
+    <li><a href="unit12.html">Unit 12</a></li>
+    <li><a href="unit13.html">Unit 13</a></li>
+    <li><a href="unit19 (.html" class="active">Unit 19</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="breadcrumb"><a href="index.html">Home</a> / Unit 19</div>
+  <div class="unit-badge">🏢 Unit 19</div>
+  <h1><span class="acc">Computing in the Workplace</span></h1>
+  <p class="hero-sub">Understanding personal characteristics valued by employers, applying for IT jobs, using social media and communication technologies, and working effectively as a team.</p>
+  <div class="skill-tags">
+    <span class="skill-tag">Business IT</span>
+    <span class="skill-tag">Communication Tools</span>
+    <span class="skill-tag">IT Job Roles</span>
+    <span class="skill-tag">Workplace Skills</span>
+    <span class="skill-tag">Evaluation</span>
+  </div>
+</div>
+
+<!-- UNIT INTRO -->
+<div class="sec">
+  <div class="sec-label">About This Unit</div>
+  <h2 class="sec-title">Introduction to Unit 19</h2>
+  <p class="sec-sub">What this unit is about and what I studied throughout it.</p>
+
+  <div class="aims-grid">
+    <div class="aim-card">
+      <div class="aim-num">01</div>
+      <h3>Learning Aim 1 – Personal Characteristics</h3>
+      <p>Understanding and demonstrating the personal characteristics valued by employers in the workplace. Learning about skills employers look for, why they matter, and how to improve them. Personal characteristics required for IT jobs are described in a technical and employability review.</p>
+    </div>
+    <div class="aim-card">
+      <div class="aim-num">02</div>
+      <h3>Learning Aim 2 – Applying for IT Jobs</h3>
+      <p>Preparing an application for an IT or computing job. Exploring key roles in the IT sector such as hardware/software engineering, development, manufacturing, and creative computing. Understanding working environments, hours, and applying via CV, cover letter, and interview presentation.</p>
+    </div>
+    <div class="aim-card">
+      <div class="aim-num">03</div>
+      <h3>Learning Aim 3 – Social Media  Communication</h3>
+      <p>Understanding how social media and communication software is used in the workplace. Using these tools to communicate with work teams and other professionals, and how they impact the delivery of a final project and team productivity.</p>
+    </div>
+  </div>
+
+  <!-- Screenshot -->
+  <div class="screenshot-card">
+    <img src="unit19-intro.png" alt="Unit 19 Introduction – Learning Aims screenshot from course materials">
+    <div class="screenshot-cap">📸 Screenshot from my course materials showing the unit introduction and learning aims.</div>
+  </div>
+</div>
+
+<!-- KEY TOPICS -->
+<div class="sec" style="padding-top:0;">
+  <div class="sec-label">What I Covered</div>
+  <h2 class="sec-title">Key Topics</h2>
+  <p class="sec-sub">The main areas I studied throughout this unit.</p>
+  <div class="topic-grid">
+    <div class="tcard"><span class="ticon">👔</span><h3>IT Job Roles</h3><p>Exploring roles like network engineer, developer, IT support, and data analyst — and what each involves.</p></div>
+    <div class="tcard"><span class="ticon">🏭</span><h3>Business IT Systems</h3><p>How organisations use communication systems, collaboration tools, and technology to run efficiently.</p></div>
+    <div class="tcard"><span class="ticon">☁️</span><h3>Cloud Communication Tools</h3><p>How businesses use Microsoft Teams, Outlook, and cloud services for storage, software, and collaboration.</p></div>
+    <div class="tcard"><span class="ticon">🎨</span><h3>Design Tools in the Workplace</h3><p>Using tools like Canva and Adobe products to produce professional graphics and content for projects.</p></div>
+    <div class="tcard"><span class="ticon">📜</span><h3>Legal  Ethical Issues</h3><p>GDPR, data protection law, copyright, and the ethical use of technology in a professional environment.</p></div>
+    <div class="tcard"><span class="ticon">🤝</span><h3>Teamwork  Productivity</h3><p>Working as part of a team, communicating effectively, and using technology to collaborate remotely.</p></div>
+  </div>
+</div>
+
+<!-- D5 TASK -->
+<div class="sec" style="padding-top:0;">
+  <div class="sec-label">Assignment Evidence</div>
+  <h2 class="sec-title">Task D5 – Evaluation &amp; Recommendations</h2>
+  <p class="sec-sub">My completed D5 task evaluating the digital tools I used during my project and recommending future improvements.</p>
+
+  <div class="task-header">
+    <div class="task-badge">D5</div>
+    <div class="task-header-text">
+      <h2>Evaluation and Recommendations</h2>
+      <p>Project: <strong>Mobile World Station</strong> — a website providing information about smartphones, accessories, and mobile plans.</p>
+    </div>
+  </div>
+
+  <div class="task-intro">
+    <p>For this project, I created a website called <strong>Mobile World Station</strong>, which provides information about smartphones, accessories, and mobile plans. While working on this project, I used different digital tools such as Microsoft Teams, Microsoft Outlook, and Canva. Each of these tools helped with different parts of the project — some helped me stay organised and communicate, while others helped me design the website. Using these technologies made it easier to manage my work and complete tasks more efficiently.</p>
+  </div>
+
+  <!-- PART 1 -->
+  <h3 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;margin-bottom:1.5rem;color:var(--accent);">Part 1: Evaluation of Technologies Used</h3>
+
+  <!-- TEAMS -->
+  <div class="tech-section">
+    <div class="tech-title">
+      <span class="tech-icon">💬</span>
+      <h3>Technology 1: Microsoft Teams</h3>
+      <span class="tech-tag">Communication</span>
+    </div>
+    <div class="qa-list">
+      <div class="qa-item">
+        <div class="qa-q">What was this technology used for?</div>
+        <div class="qa-a">I used Microsoft Teams to access my assignment materials, submit work, check my progress, and receive feedback from my teacher. It was the main place where everything related to the project was stored.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">How did it improve the delivery of the project?</div>
+        <div class="qa-a">Microsoft Teams helped a lot because everything was in one place, so I didn't have to search for files or instructions. It made it easier to stay organised and understand what I needed to do. It also allowed me to communicate during lessons, which meant I could quickly ask questions if I was unsure about something.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">Were there any problems or limitations?</div>
+        <div class="qa-a">One issue was that it depended on having internet access. If the internet was slow or not working, I couldn't access my work properly. Also, I had to wait for the teacher to upload feedback, which sometimes slowed down my progress.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">Overall Evaluation</div>
+        <div class="qa-a">Overall, Microsoft Teams was very useful because it kept everything organised and made communication easier. Even though it had some small issues, it still played a big role in helping me complete the project successfully.<br><br>
+        <span class="verdict">✅ Very Effective</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OUTLOOK -->
+  <div class="tech-section">
+    <div class="tech-title">
+      <span class="tech-icon">📧</span>
+      <h3>Technology 2: Microsoft Outlook</h3>
+      <span class="tech-tag">Communication</span>
+    </div>
+    <div class="qa-list">
+      <div class="qa-item">
+        <div class="qa-q">What was this technology used for?</div>
+        <div class="qa-a">I used Microsoft Outlook to send my work to my teacher and receive feedback.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">How did it improve the delivery of the project?</div>
+        <div class="qa-a">Outlook helped because I could communicate outside of lesson time. This meant I didn't have to wait until the next class to ask questions or send work. It also kept a record of all the feedback I received, which was really helpful.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">Were there any problems or limitations?</div>
+        <div class="qa-a">The main problem was that replies were not instant. Sometimes I had to wait for a response, which slowed down my progress. Also, if there were a lot of emails, it could be confusing to keep track of everything.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">Overall Evaluation</div>
+        <div class="qa-a">Overall, Microsoft Outlook was useful for detailed communication and keeping feedback saved. However, it wasn't as quick as other communication methods.<br><br>
+        <span class="verdict">✅ Effective</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANVA -->
+  <div class="tech-section">
+    <div class="tech-title">
+      <span class="tech-icon">🎨</span>
+      <h3>Technology 3: Canva</h3>
+      <span class="tech-tag">Design Tool</span>
+    </div>
+    <div class="qa-list">
+      <div class="qa-item">
+        <div class="qa-q">What was this technology used for?</div>
+        <div class="qa-a">I used Canva to create banners and graphics for my website.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">How did it improve the delivery of the project?</div>
+        <div class="qa-a">Canva made it easy to create good-looking designs quickly. It has templates and simple tools, so I didn't need advanced design skills. This helped make my website look more attractive and professional.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">Were there any problems or limitations?</div>
+        <div class="qa-a">One limitation was that Canva needs internet access to work properly. Also, some of the better features and images required a paid version, which limited what I could use.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">Overall Evaluation</div>
+        <div class="qa-a">Overall, Canva was very effective because it improved the look of my website. Even though it had some limits, it still made a big difference to the final result.<br><br>
+        <span class="verdict">✅ Very Effective</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 2 -->
+  <h3 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;margin:2rem 0 1.5rem;color:var(--accent);">Part 2: Recommendations for Further Improvements</h3>
+
+  <div class="rec-grid">
+    <div class="rec-card">
+      <div class="prob">Problem Identified</div>
+      <h4>⏱️ Slow Email Feedback</h4>
+      <p>Feedback through email could be slow, causing delays in progress when waiting for a response.</p>
+      <div class="rec-why"><strong>Recommendation:</strong> In future projects, use instant messaging (like Teams chat) alongside email for quicker responses and faster corrections.</div>
+    </div>
+    <div class="rec-card">
+      <div class="prob">Problem Identified</div>
+      <h4>🎨 Limited Design Tools</h4>
+      <p>Canva has limited features unless you pay for a subscription, and it requires internet access to work.</p>
+      <div class="rec-why"><strong>Recommendation:</strong> Use more advanced or offline tools like Adobe Photoshop for more design options and the ability to work without internet access.</div>
+    </div>
+  </div>
+
+  <!-- CONCLUSION -->
+  <div class="conclusion-box">
+    <h3>📝 Conclusion</h3>
+    <p>To conclude, the technologies I used had a positive impact on my project. Microsoft Teams helped me stay organised, Microsoft Outlook helped with communication and feedback, and Canva improved the design of my website. Even though there were some small problems, overall these tools helped me complete the project more efficiently. In the future, using faster communication methods and more advanced design tools would make the process even better and help produce higher-quality work.</p>
+  </div>
+</div>
+
+<!-- PAGE NAV -->
+<div class="page-nav">
+  <a href="unit13.html" class="nav-btn">← Unit 13: Website Development</a>
+  <a href="index.html" class="nav-btn" style="text-align:center;flex:0 0 auto;">🏠 Home</a>
+  <span></span>
+</div>
+
+<footer><p>&copy; 2026 <b>My BTEC ICT Portfolio</b> &mdash; All rights reserved.</p></footer>
+</body>
+</html>

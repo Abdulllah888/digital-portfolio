@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio – BTEC ICT</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#06060f;--surface:#0e0e1a;--surface2:#161625;--accent:#6c63ff;--accent2:#ff6584;--accent3:#43e8c8;--text:#eeeef5;--muted:#6b6b90;--border:rgba(108,99,255,0.18);}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;line-height:1.7;overflow-x:hidden;min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(108,99,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(108,99,255,0.05) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;animation:gridMove 25s linear infinite;}
+@keyframes gridMove{to{background-position:60px 60px;}}
+body::after{content:'';position:fixed;width:700px;height:700px;background:radial-gradient(circle,rgba(108,99,255,0.13) 0%,transparent 70%);top:-150px;right:-150px;border-radius:50%;pointer-events:none;z-index:0;animation:blob 8s ease-in-out infinite alternate;}
+@keyframes blob{from{transform:scale(1);opacity:.7;}to{transform:scale(1.2) translateY(30px);opacity:1;}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:999;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;background:rgba(6,6,15,0.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.nav-brand{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--text);text-decoration:none;}
+.nav-brand span{color:var(--accent);}
+.nav-links{list-style:none;display:flex;gap:.1rem;flex-wrap:wrap;align-items:center;}
+.nav-links a{display:block;padding:.32rem .75rem;border-radius:7px;color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:500;transition:color .2s,background .2s;}
+.nav-links a:hover{color:var(--text);background:rgba(108,99,255,0.15);}
+.nav-links a.active{color:var(--accent);background:rgba(108,99,255,0.12);}
+
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 2rem 4rem;}
+.badge{display:inline-block;padding:.35rem 1rem;border-radius:99px;border:1px solid var(--border);background:rgba(108,99,255,0.09);color:var(--accent);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.8rem;animation:fadeUp .6s ease both;}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.8rem,7vw,5.5rem);line-height:1.08;letter-spacing:-.03em;animation:fadeUp .7s .1s ease both;}
+.glow{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{margin-top:1.4rem;font-size:clamp(.95rem,2.5vw,1.15rem);color:var(--muted);max-width:540px;animation:fadeUp .7s .2s ease both;}
+.btns{display:flex;gap:1rem;margin-top:2.5rem;flex-wrap:wrap;justify-content:center;animation:fadeUp .7s .3s ease both;}
+.btn{display:inline-block;padding:.7rem 1.7rem;border-radius:10px;font-weight:600;font-size:.93rem;text-decoration:none;transition:all .25s;cursor:pointer;border:none;font-family:'Outfit',sans-serif;}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 0 30px rgba(108,99,255,0.4);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(108,99,255,0.65);}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border);}
+.btn-outline:hover{background:rgba(108,99,255,0.12);border-color:var(--accent);}
+.stats{display:flex;gap:1.2rem;margin-top:3rem;flex-wrap:wrap;justify-content:center;animation:fadeUp .7s .4s ease both;}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.65rem 1.3rem;text-align:center;}
+.stat .n{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:var(--accent);}
+.stat .l{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+
+.sec{position:relative;z-index:1;padding:5rem 2rem;}
+.sec-label{text-align:center;color:var(--accent);font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem;}
+.sec-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.7rem,4vw,2.6rem);text-align:center;letter-spacing:-.02em;margin-bottom:.65rem;}
+.sec-sub{text-align:center;color:var(--muted);max-width:500px;margin:0 auto 3rem;font-size:.95rem;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.3rem;max-width:1100px;margin:0 auto;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.7rem;text-decoration:none;color:var(--text);position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;display:block;}
+.card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(108,99,255,0.09),transparent);opacity:0;transition:opacity .25s;}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(108,99,255,0.22);border-color:rgba(108,99,255,0.45);}
+.card:hover::before{opacity:1;}
+.card-num{font-size:.72rem;font-weight:600;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.45rem;}
+.card-icon{font-size:1.9rem;margin-bottom:.8rem;display:block;}
+.card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:.45rem;letter-spacing:-.01em;}
+.card p{font-size:.855rem;color:var(--muted);line-height:1.6;}
+.arrow{position:absolute;top:1.4rem;right:1.4rem;color:var(--muted);font-size:1rem;transition:transform .25s,color .25s;}
+.card:hover .arrow{transform:translate(3px,-3px);color:var(--accent);}
+.bar{position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.card:hover .bar{transform:scaleX(1);}
+
+.about-wrap{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.about-text h2{font-family:'Syne',sans-serif;font-weight:800;font-size:1.9rem;letter-spacing:-.02em;margin-bottom:.9rem;}
+.about-text p{color:var(--muted);margin-bottom:.9rem;font-size:.93rem;}
+.highlights{display:flex;flex-direction:column;gap:.7rem;}
+.hl{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.8rem 1.1rem;display:flex;align-items:center;gap:.8rem;font-size:.88rem;}
+.hl-icon{font-size:1.2rem;flex-shrink:0;}
+
+footer{position:relative;z-index:1;text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--muted);font-size:.83rem;}
+footer b{color:var(--accent);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:680px){nav{padding:0 1rem;}.nav-links a{padding:.28rem .45rem;font-size:.72rem;}.about-wrap{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">Portfolio<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="Digital portfolio.html" class="active">Home</a></li>
+    <li><a href="unit1.html">Unit 1</a></li>
+    <li><a href="unit2.html">Unit 2</a></li>
+    <li><a href="unit3.html">Unit 3</a></li>
+    <li><a href="unit4.html">Unit 4</a></li>
+    <li><a href="unit10.html">Unit 10</a></li>
+    <li><a href="unit12.html">Unit 12</a></li>
+    <li><a href="unit13.html">Unit 13</a></li>
+    <li><a href="unit19 (.html">Unit 19</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="badge">BTEC Level 2 ICT</div>
+  <h1>My Digital Portfolio<br>
+    <span class="glow">Muhammad&nbsp;</span></h1>
+  <h1>Abdullah&nbsp;</h1>
+<p class="hero-sub">A showcase of my work, projects, and evidence across 8 units of Information &amp; Communication Technology.</p>
+  <div class="btns">
+    <a href="#units" class="btn btn-primary">Browse My Units ↓</a>
+    <a href="unit3.html" class="btn btn-outline">Digital Portfolio Unit</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">8</div><div class="l">Units</div></div>
+    <div class="stat"><div class="n">L2</div><div class="l">BTEC Level</div></div>
+    <div class="stat"><div class="n">ICT</div><div class="l">Subject</div></div>
+  </div>
+</section>
+
+<section class="sec" id="units">
+  <div class="sec-label">My Work</div>
+  <h2 class="sec-title">Browse My Units</h2>
+  <p class="sec-sub">Click any card to explore my evidence, notes, and learning for each module.</p>
+  <div class="grid">
+    <a href="unit1.html" class="card"><div class="card-num">Unit 1</div><span class="card-icon">🌐</span><h3>The Online World</h3><p>How the internet works, online services, and digital technology's impact on society.</p><span class="arrow">↗</span><div class="bar"></div></a>
+    <a href="unit2.html" class="card"><div class="card-num">Unit 2</div><span class="card-icon">💻</span><h3>Technology Systems</h3><p>Understanding hardware, software, and how technology systems are designed and used.</p><span class="arrow">↗</span><div class="bar"></div></a>
+    <a href="unit3.html" class="card"><div class="card-num">Unit 3</div><span class="card-icon">📁</span><h3>Digital Portfolio</h3><p>Creating and presenting a professional digital portfolio to showcase my ICT skills.</p><span class="arrow">↗</span><div class="bar"></div></a>
+    <a href="unit4.html" class="card"><div class="card-num">Unit 4</div><span class="card-icon">🎬</span><h3>Animation</h3><p>Designing and producing animations using digital tools, motion principles, and storytelling.</p><span class="arrow">↗</span><div class="bar"></div></a>
+    <a href="unit10.html" class="card"><div class="card-num">Unit 10</div><span class="card-icon">🗄️</span><h3>Database Development</h3><p>Designing relational databases, writing queries, and building data management solutions.</p><span class="arrow">↗</span><div class="bar"></div></a>
+    <a href="unit12.html" class="card"><div class="card-num">Unit 12</div><span class="card-icon">⌨️</span><h3>Software Development</h3><p>Planning, coding, testing, and evaluating software solutions using programming languages.</p><span class="arrow">↗</span><div class="bar"></div></a>
+    <a href="unit13.html" class="card"><div class="card-num">Unit 13</div><span class="card-icon">🖥️</span><h3>Website Development</h3><p>Building websites with HTML, CSS, and JavaScript — from design brief to finished product.</p><span class="arrow">↗</span><div class="bar"></div></a>
+    <a href="unit19.html" class="card"><div class="card-num">Unit 19</div><span class="card-icon">🏢</span><h3>Computing in the Workplace</h3><p>Investigating how businesses use computing technology, IT roles, and real-world systems.</p><span class="arrow">↗</span><div class="bar"></div></a>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:1rem;">
+  <div class="about-wrap">
+    <div class="about-text">
+      <h2>About This Portfolio</h2>
+      <p>This digital portfolio showcases all the work I have completed throughout my BTEC Level 2 ICT course. Each unit page contains my evidence, reflections, and key learning outcomes.</p>
+      <p>Use the navigation bar or the unit cards to explore each module in detail.</p>
+      <a href="unit1.html" class="btn btn-primary" style="margin-top:.8rem;display:inline-block;">Start Exploring →</a>
+    </div>
+    <div class="highlights">
+      <div class="hl"><span class="hl-icon">🌐</span>Online communication &amp; internet services</div>
+      <div class="hl"><span class="hl-icon">🔧</span>Hardware, software &amp; technology systems</div>
+      <div class="hl"><span class="hl-icon">💾</span>Database design &amp; SQL querying</div>
+      <div class="hl"><span class="hl-icon">🎨</span>Creative media &amp; animation</div>
+      <div class="hl"><span class="hl-icon">👨‍💻</span>Programming &amp; software development</div>
+      <div class="hl"><span class="hl-icon">🌍</span>Web design with HTML, CSS &amp; JS</div>
+
+    </div>
+  </div>
+</section>
+
+<footer><p>&copy; 2026 <b>My BTEC ICT Portfolio</b> &mdash; All rights reserved.</p></footer>
+</body>
+</html>

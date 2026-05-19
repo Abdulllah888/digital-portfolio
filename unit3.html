@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 3 – Digital Portfolio | BTEC ICT Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#06060f;--surface:#0e0e1a;--surface2:#161625;--accent:#43e8c8;--accent2:#6c63ff;--text:#eeeef5;--muted:#6b6b90;--border:rgba(108,99,255,0.18);}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;line-height:1.7;overflow-x:hidden;min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(108,99,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(108,99,255,0.05) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;animation:gridMove 25s linear infinite;}
+@keyframes gridMove{to{background-position:60px 60px;}}
+body::after{content:'';position:fixed;width:600px;height:600px;background:radial-gradient(circle,#43e8c822 0%,transparent 70%);top:-100px;right:-100px;border-radius:50%;pointer-events:none;z-index:0;animation:blob 8s ease-in-out infinite alternate;}
+@keyframes blob{from{transform:scale(1);opacity:.7;}to{transform:scale(1.2) translateY(30px);opacity:1;}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:999;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;background:rgba(6,6,15,0.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.nav-brand{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--text);text-decoration:none;}
+.nav-brand span{color:var(--accent);}
+.nav-links{list-style:none;display:flex;gap:.1rem;flex-wrap:wrap;align-items:center;}
+.nav-links a{display:block;padding:.32rem .75rem;border-radius:7px;color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:500;transition:color .2s,background .2s;}
+.nav-links a:hover{color:var(--text);background:rgba(108,99,255,0.15);}
+.nav-links a.active{color:var(--accent);background:rgba(108,99,255,0.12);}
+
+.hero{position:relative;z-index:1;padding:8rem 2rem 5rem;max-width:900px;margin:0 auto;}
+.breadcrumb{font-size:.8rem;color:var(--muted);margin-bottom:1.5rem;animation:fadeUp .5s ease both;}
+.breadcrumb a{color:var(--muted);text-decoration:none;}
+.breadcrumb a:hover{color:var(--accent);}
+.unit-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem 1rem;border-radius:99px;border:1px solid var(--border);background:rgba(108,99,255,0.09);color:var(--accent);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.3rem;animation:fadeUp .55s ease both;}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;letter-spacing:-.03em;animation:fadeUp .65s .1s ease both;}
+.hero h1 .acc{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{margin-top:1rem;color:var(--muted);max-width:560px;animation:fadeUp .65s .2s ease both;}
+.skill-tags{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem;animation:fadeUp .65s .3s ease both;}
+.skill-tag{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:.25rem .75rem;font-size:.78rem;font-weight:500;color:var(--text);}
+
+.sec{position:relative;z-index:1;padding:4rem 2rem;}
+.sec-label{color:var(--accent);font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem;}
+.sec-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.5rem,3.5vw,2.2rem);letter-spacing:-.02em;margin-bottom:.6rem;}
+.sec-sub{color:var(--muted);max-width:500px;font-size:.93rem;margin-bottom:2.5rem;}
+
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:1.2rem;max-width:1000px;}
+.tcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.6rem;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden;}
+.tcard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.tcard:hover{transform:translateY(-4px);box-shadow:0 15px 40px rgba(108,99,255,0.18);border-color:rgba(108,99,255,0.4);}
+.tcard:hover::after{transform:scaleX(1);}
+.ticon{font-size:1.8rem;display:block;margin-bottom:.7rem;}
+.tcard h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.45rem;letter-spacing:-.01em;}
+.tcard p{font-size:.855rem;color:var(--muted);line-height:1.6;}
+
+.learned-box{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 14px 14px 0;padding:2rem;max-width:750px;margin-top:2rem;}
+.learned-box h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.15rem;margin-bottom:.7rem;color:var(--accent);}
+.learned-box p{color:var(--muted);font-size:.93rem;}
+
+.evidence-box{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:2rem;max-width:750px;margin-top:2rem;}
+.evidence-box h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:1rem;}
+.evidence-placeholder{background:var(--surface);border:2px dashed var(--border);border-radius:10px;padding:2.5rem;text-align:center;color:var(--muted);font-size:.88rem;margin-bottom:.8rem;}
+.evidence-placeholder .ev-icon{font-size:2rem;display:block;margin-bottom:.5rem;}
+
+.page-nav{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:2rem 2rem 4rem;max-width:1000px;margin:0 auto;gap:1rem;flex-wrap:wrap;}
+.nav-btn{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.8rem 1.4rem;color:var(--text);text-decoration:none;font-size:.88rem;font-weight:500;transition:all .25s;flex:1;min-width:200px;}
+.nav-btn:hover{background:rgba(108,99,255,0.12);border-color:var(--accent);color:var(--accent);}
+
+footer{position:relative;z-index:1;text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--muted);font-size:.83rem;}
+footer b{color:var(--accent);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:680px){nav{padding:0 1rem;}.nav-links a{padding:.28rem .45rem;font-size:.72rem;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">Portfolio<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="Digital portfolio.html">Home</a></li>
+    <li><a href="unit1.html">Unit 1</a></li>
+    <li><a href="unit2.html">Unit 2</a></li>
+    <li><a href="unit3.html" class="active">Unit 3</a></li>
+    <li><a href="unit4.html">Unit 4</a></li>
+    <li><a href="unit10.html">Unit 10</a></li>
+    <li><a href="unit12.html">Unit 12</a></li>
+    <li><a href="unit13.html">Unit 13</a></li>
+    <li><a href="unit19 (.html">Unit 19</a></li>
+    
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="breadcrumb"><a href="index.html">Home</a> / Unit 3</div>
+  <div class="unit-badge">📁 Unit 3</div>
+  <h1><span class="acc">Digital Portfolio</span></h1>
+  <p class="hero-sub">Creating a professional digital portfolio to showcase my ICT skills.</p>
+  <div class="skill-tags"><span class="skill-tag">Digital Design</span><span class="skill-tag">Self-Presentation</span><span class="skill-tag">Evaluation</span><span class="skill-tag">Content Creation</span></div>
+</div>
+
+<div class="sec" style="padding-top:0;">
+  <div class="sec-label">What I Covered</div>
+  <h2 class="sec-title">Key Topics</h2>
+  <p class="sec-sub">A breakdown of the main areas I studied and worked on in this unit.</p>
+  <div class="topic-grid">
+    <div class="tcard">
+      <span class="ticon">🎨</span>
+      <h3>Portfolio Design</h3>
+      <p>Planning layout, structure, and visual style of a professional portfolio.</p>
+    </div>
+    <div class="tcard">
+      <span class="ticon">📝</span>
+      <h3>Gathering Evidence</h3>
+      <p>Collecting, organising, and presenting work samples and achievements.</p>
+    </div>
+    <div class="tcard">
+      <span class="ticon">🖼️</span>
+      <h3>Multimedia Elements</h3>
+      <p>Using images, videos, and documents to enhance portfolio presentation.</p>
+    </div>
+    <div class="tcard">
+      <span class="ticon">✅</span>
+      <h3>Reviewing & Evaluating</h3>
+      <p>Testing, reviewing, and improving the portfolio based on feedback.</p>
+    </div>
+    <div class="tcard">
+      <span class="ticon">📤</span>
+      <h3>Publishing Online</h3>
+      <p>Uploading and sharing a portfolio using web-based tools and hosting.</p>
+    </div>
+    <div class="tcard">
+      <span class="ticon">🧩</span>
+      <h3>Professional Standards</h3>
+      <p>Ensuring the portfolio meets professional and academic presentation standards.</p>
+    </div>
+  </div>
+
+  <div class="learned-box" style="margin-top:3rem;">
+    <h3>💡 What I Learned</h3>
+    <p>I learned how to plan, design, and build a digital portfolio that showcases my skills professionally. I developed skills in evaluation, presentation, and digital content creation.</p>
+  </div>
+</div>
+
+<div class="sec" style="padding-top:0;">
+  <div class="sec-label">My Work</div>
+  <h2 class="sec-title">Evidence &amp; Assignments</h2>
+  <p class="sec-sub">Below is where I add my completed work, files, and supporting evidence for this unit.</p>
+
+  <div class="evidence-box">
+    <h3>📎 Assignment Evidence</h3>
+    <div class="evidence-placeholder">
+      <span class="ev-icon">📄</span>
+      Add your assignment documents, screenshots, or files here.<br>
+      <small>Replace this block with your actual work and evidence.</small>
+    </div>
+    <div class="evidence-placeholder">
+      <span class="ev-icon">🖼️</span>
+      Insert screenshots, images, or supporting materials here.<br>
+      <small>Replace this block with your actual work and evidence.</small>
+    </div>
+  </div>
+</div>
+
+<div class="page-nav">
+  <a href="unit2.html" class="nav-btn">← Unit 2: Technology Systems</a>
+  <a href="index.html" class="nav-btn" style="text-align:center;flex:0 0 auto;padding:.8rem 1.6rem;">🏠 Home</a>
+  <a href="unit4.html" class="nav-btn"  style="text-align:right;">Unit 4: Animation →</a>
+</div>
+
+<footer><p>&copy; 2026 <b>My BTEC ICT Portfolio</b> &mdash; All rights reserved.</p></footer>
+</body>
+</html>
